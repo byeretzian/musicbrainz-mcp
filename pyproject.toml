@@ -1,0 +1,51 @@
+[project]
+name = "musicbrainz-mcp"
+version = "0.1.0"
+description = "An MCP server for searching artists, labels and releases in the MusicBrainz database."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "Barrett Yeretzian" }]
+keywords = ["mcp", "musicbrainz", "model-context-protocol", "llm", "music"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "mcp>=2.3,<3",
+    "httpx>=0.28",
+    "pydantic>=2.12",
+]
+
+[project.urls]
+Repository = "https://github.com/byeretzian/musicbrainz-mcp"
+
+[project.scripts]
+musicbrainz-mcp = "musicbrainz_mcp.server:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "anyio>=4.9",
+    "respx>=0.22",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["live: hits the real MusicBrainz API (deselected by default)"]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
